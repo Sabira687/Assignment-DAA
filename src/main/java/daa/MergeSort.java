@@ -14,17 +14,15 @@ public class MergeSort {
         int mid = lo + (hi - lo) / 2;
         sort(arr, aux, lo, mid);
         sort(arr, aux, mid + 1, hi);
+
         if (arr[mid] <= arr[mid + 1]) {
             return;
         }
-
         merge(arr, aux, lo, mid, hi);
     }
 
     private static void merge(int[] arr, int[] aux, int lo, int mid, int hi) {
-        for (int k = lo; k <= hi; k++) {
-            aux[k] = arr[k];
-        }
+        System.arraycopy(arr, lo, aux, lo, hi - lo + 1);
 
         int i = lo, j = mid + 1;
         for (int k = lo; k <= hi; k++) {
