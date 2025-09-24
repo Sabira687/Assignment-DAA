@@ -3,6 +3,7 @@ package src.main.java.daa;
 import java.util.Arrays;
 
 public class MergeSort {
+    private static final int CUTOFF = 32;
 
     public static void sort(int[] arr) {
         int[] aux = new int[arr.length];
@@ -10,7 +11,11 @@ public class MergeSort {
     }
 
     private static void sort(int[] arr, int[] aux, int lo, int hi) {
-        if (lo >= hi) return;
+        if (hi - lo + 1 <= CUTOFF) {
+            insertionSort(arr, lo, hi);
+            return;
+        }
+
         int mid = lo + (hi - lo) / 2;
         sort(arr, aux, lo, mid);
         sort(arr, aux, mid + 1, hi);
@@ -18,6 +23,7 @@ public class MergeSort {
         if (arr[mid] <= arr[mid + 1]) {
             return;
         }
+
         merge(arr, aux, lo, mid, hi);
     }
 
@@ -30,6 +36,18 @@ public class MergeSort {
             else if (j > hi) arr[k] = aux[i++];
             else if (aux[j] < aux[i]) arr[k] = aux[j++];
             else arr[k] = aux[i++];
+        }
+    }
+
+    private static void insertionSort(int[] arr, int lo, int hi) {
+        for (int i = lo + 1; i <= hi; i++) {
+            int key = arr[i];
+            int j = i - 1;
+            while (j >= lo && arr[j] > key) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = key;
         }
     }
 
