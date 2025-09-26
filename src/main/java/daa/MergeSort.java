@@ -1,4 +1,4 @@
-package src.main.java.daa;
+package daa;
 
 import java.util.Arrays;
 
