@@ -9,13 +9,35 @@ public class Select {
     }
 
     private static int deterministicSelect(int[] arr, int lo, int hi, int k) {
-        if (lo == hi) return arr[lo];
-        int pivotValue = medianOfMedians(arr, lo, hi);
-        int p = partitionInPlace(arr, lo, hi, pivotValue);
-        int leftSize = p - lo;
-        if (k == leftSize) return arr[p];
-        else if (k < leftSize) return deterministicSelect(arr, lo, p - 1, k);
-        else return deterministicSelect(arr, p + 1, hi, k - leftSize - 1);
+        while (true) {
+            if (lo == hi) return arr[lo];
+
+            int pivotValue = medianOfMedians(arr, lo, hi);
+            int p = partitionInPlace(arr, lo, hi, pivotValue);
+            int leftSize = p - lo;
+
+            if (k == leftSize) return arr[p];
+
+            int leftLen = leftSize;
+            int rightLen = hi - p;
+
+            if (k < leftLen) {
+                if (leftLen <= rightLen) {
+                    return deterministicSelect(arr, lo, p - 1, k);
+                } else {
+                    hi = p - 1;
+                    continue;
+                }
+            } else {
+                k = k - leftLen - 1;
+                if (rightLen < leftLen) {
+                    return deterministicSelect(arr, p + 1, hi, k);
+                } else {
+                    lo = p + 1;
+                    continue;
+                }
+            }
+        }
     }
 
     private static int partitionInPlace(int[] arr, int lo, int hi, int pivotValue) {
@@ -61,6 +83,6 @@ public class Select {
         int[] arr = {5, 2, 9, 1, 5, 6, 7, 3};
         int k = arr.length / 2;
         int val = Select.select(Arrays.copyOf(arr, arr.length), k);
-        System.out.println("k=" + k + " -> " + val);
+        System.out.println("k = " + k + " -> " + val);
     }
 }
