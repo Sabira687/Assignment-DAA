@@ -11,15 +11,29 @@ public class Select {
     private static int deterministicSelect(int[] arr, int lo, int hi, int k) {
         if (lo == hi) return arr[lo];
         int pivotValue = medianOfMedians(arr, lo, hi);
-        int p = partitionAroundValue(arr, lo, hi, pivotValue);
+        int p = partitionInPlace(arr, lo, hi, pivotValue);
         int leftSize = p - lo;
         if (k == leftSize) return arr[p];
         else if (k < leftSize) return deterministicSelect(arr, lo, p - 1, k);
         else return deterministicSelect(arr, p + 1, hi, k - leftSize - 1);
     }
 
+    private static int partitionInPlace(int[] arr, int lo, int hi, int pivotValue) {
+        int pi = lo;
+        while (pi <= hi && arr[pi] != pivotValue) pi++;
+        if (pi > hi) pi = hi;
+        swap(arr, pi, hi);
+
+        int pivot = arr[hi];
+        int i = lo;
+        for (int j = lo; j < hi; j++) {
+            if (arr[j] <= pivot) swap(arr, i++, j);
+        }
+        swap(arr, i, hi);
+        return i;
+    }
+
     private static int medianOfMedians(int[] arr, int lo, int hi) {
-        int n = hi - lo + 1;
         int write = lo;
         for (int i = lo; i <= hi; i += 5) {
             int subHi = Math.min(i + 4, hi);
@@ -29,22 +43,6 @@ public class Select {
         }
         int mCount = write - lo;
         return deterministicSelect(arr, lo, lo + mCount - 1, mCount / 2);
-    }
-
-    private static int partitionAroundValue(int[] arr, int lo, int hi, int pivotValue) {
-        int idx = lo;
-        while (idx <= hi && arr[idx] != pivotValue) idx++;
-        if (idx > hi) {
-            idx = hi;
-        }
-        swap(arr, idx, hi);
-        int pivot = arr[hi];
-        int i = lo;
-        for (int j = lo; j < hi; j++) {
-            if (arr[j] <= pivot) swap(arr, i++, j);
-        }
-        swap(arr, i, hi);
-        return i;
     }
 
     private static void insertionSort(int[] arr, int lo, int hi) {
