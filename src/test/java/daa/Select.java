@@ -5,28 +5,54 @@ import java.util.Arrays;
 public class Select {
 
     public static int select(int[] arr, int k) {
-        return quickSelect(arr, 0, arr.length - 1, k);
+        return deterministicSelect(arr, 0, arr.length - 1, k);
     }
 
-    private static int quickSelect(int[] arr, int lo, int hi, int k) {
+    private static int deterministicSelect(int[] arr, int lo, int hi, int k) {
         if (lo == hi) return arr[lo];
-        int p = partition(arr, lo, hi);
+        int pivotValue = medianOfMedians(arr, lo, hi);
+        int p = partitionAroundValue(arr, lo, hi, pivotValue);
         int leftSize = p - lo;
         if (k == leftSize) return arr[p];
-        else if (k < leftSize) return quickSelect(arr, lo, p - 1, k);
-        else return quickSelect(arr, p + 1, hi, k - leftSize - 1);
+        else if (k < leftSize) return deterministicSelect(arr, lo, p - 1, k);
+        else return deterministicSelect(arr, p + 1, hi, k - leftSize - 1);
     }
 
-    private static int partition(int[] arr, int lo, int hi) {
+    private static int medianOfMedians(int[] arr, int lo, int hi) {
+        int n = hi - lo + 1;
+        int write = lo;
+        for (int i = lo; i <= hi; i += 5) {
+            int subHi = Math.min(i + 4, hi);
+            insertionSort(arr, i, subHi);
+            int medianIdx = i + (subHi - i) / 2;
+            swap(arr, write++, medianIdx);
+        }
+        int mCount = write - lo;
+        return deterministicSelect(arr, lo, lo + mCount - 1, mCount / 2);
+    }
+
+    private static int partitionAroundValue(int[] arr, int lo, int hi, int pivotValue) {
+        int idx = lo;
+        while (idx <= hi && arr[idx] != pivotValue) idx++;
+        if (idx > hi) {
+            idx = hi;
+        }
+        swap(arr, idx, hi);
         int pivot = arr[hi];
         int i = lo;
         for (int j = lo; j < hi; j++) {
-            if (arr[j] <= pivot) {
-                swap(arr, i++, j);
-            }
+            if (arr[j] <= pivot) swap(arr, i++, j);
         }
         swap(arr, i, hi);
         return i;
+    }
+
+    private static void insertionSort(int[] arr, int lo, int hi) {
+        for (int i = lo + 1; i <= hi; i++) {
+            int key = arr[i], j = i - 1;
+            while (j >= lo && arr[j] > key) { arr[j + 1] = arr[j]; j--; }
+            arr[j + 1] = key;
+        }
     }
 
     private static void swap(int[] a, int i, int j) {
