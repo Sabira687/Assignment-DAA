@@ -1,4 +1,4 @@
-package src.main.java.daa;
+package daa;
 
 import java.util.Arrays;
 import java.util.Random;
@@ -11,10 +11,16 @@ public class QuickSort {
     }
 
     private static void sort(int[] arr, int lo, int hi) {
-        if (lo >= hi) return;
-        int p = randomizedPartition(arr, lo, hi);
-        sort(arr, lo, p - 1);
-        sort(arr, p + 1, hi);
+        while (lo < hi) {
+            int p = randomizedPartition(arr, lo, hi);
+            if (p - lo < hi - p) {
+                sort(arr, lo, p - 1);
+                lo = p + 1;
+            } else {
+                sort(arr, p + 1, hi);
+                hi = p - 1;
+            }
+        }
     }
 
     private static int randomizedPartition(int[] arr, int lo, int hi) {
