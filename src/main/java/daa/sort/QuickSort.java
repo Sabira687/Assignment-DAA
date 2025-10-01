@@ -12,7 +12,6 @@ public class QuickSort {
 
             int p = randomizedPartition(arr, lo, hi, m);
 
-            // рекурсия всегда в меньшую часть
             if (p - lo < hi - p) {
                 sort(arr, lo, p - 1, m);
                 lo = p + 1;

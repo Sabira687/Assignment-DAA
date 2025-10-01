@@ -14,25 +14,21 @@ public class Benchmark {
         Random rnd = new Random();
         int n = 10000;
 
-        // массив для сортировки
         int[] arr = new int[n];
         for (int i = 0; i < n; i++) arr[i] = rnd.nextInt();
 
-        // --- MergeSort ---
         m.reset();
         long start = System.nanoTime();
         MergeSort.sort(arr.clone(), 0, arr.length, m);
         long time = System.nanoTime() - start;
         Metrics.writeCsv("results.csv", "mergesort", n, time, m.getComparisons(), m.getRecursionDepth());
 
-        // --- QuickSort ---
         m.reset();
         start = System.nanoTime();
         QuickSort.sort(arr.clone(), 0, arr.length - 1, m);
         time = System.nanoTime() - start;
         Metrics.writeCsv("results.csv", "quicksort", n, time, m.getComparisons(), m.getRecursionDepth());
 
-        // --- Select (k-th element) ---
         int k = n / 2;
         m.reset();
         start = System.nanoTime();
@@ -41,7 +37,6 @@ public class Benchmark {
         Metrics.writeCsv("results.csv", "select", n, time, m.getComparisons(), m.getRecursionDepth());
         System.out.println("Select result for k=" + k + " -> " + kth);
 
-        // --- Closest Pair of Points ---
         Closest.Point[] points = new Closest.Point[n];
         for (int i = 0; i < n; i++) {
             points[i] = new Closest.Point(rnd.nextDouble(), rnd.nextDouble());

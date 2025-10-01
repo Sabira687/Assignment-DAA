@@ -24,7 +24,7 @@ public class MergeSort {
         sort(arr, aux, lo, mid, m);
         sort(arr, aux, mid + 1, hi, m);
 
-        m.incComparisons(); // сравнение arr[mid] <= arr[mid+1]
+        m.incComparisons();
         if (arr[mid] <= arr[mid + 1]) {
             m.exitRecursion();
             return;
