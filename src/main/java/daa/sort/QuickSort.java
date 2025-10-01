@@ -1,38 +1,41 @@
-package daa;
+package daa.sort;
 
-import java.util.Arrays;
+import daa.metrics.Metrics;
 import java.util.Random;
 
 public class QuickSort {
     private static final Random rand = new Random();
 
-    public static void sort(int[] arr) {
-        sort(arr, 0, arr.length - 1);
-    }
-
-    private static void sort(int[] arr, int lo, int hi) {
+    public static void sort(int[] arr, int lo, int hi, Metrics m) {
         while (lo < hi) {
-            int p = randomizedPartition(arr, lo, hi);
+            m.enterRecursion();
+
+            int p = randomizedPartition(arr, lo, hi, m);
+
+            // рекурсия всегда в меньшую часть
             if (p - lo < hi - p) {
-                sort(arr, lo, p - 1);
+                sort(arr, lo, p - 1, m);
                 lo = p + 1;
             } else {
-                sort(arr, p + 1, hi);
+                sort(arr, p + 1, hi, m);
                 hi = p - 1;
             }
+
+            m.exitRecursion();
         }
     }
 
-    private static int randomizedPartition(int[] arr, int lo, int hi) {
+    private static int randomizedPartition(int[] arr, int lo, int hi, Metrics m) {
         int pivotIndex = lo + rand.nextInt(hi - lo + 1);
         swap(arr, pivotIndex, hi);
-        return partition(arr, lo, hi);
+        return partition(arr, lo, hi, m);
     }
 
-    private static int partition(int[] arr, int lo, int hi) {
+    private static int partition(int[] arr, int lo, int hi, Metrics m) {
         int pivot = arr[hi];
         int i = lo;
         for (int j = lo; j < hi; j++) {
+            m.incComparisons();
             if (arr[j] <= pivot) {
                 swap(arr, i, j);
                 i++;
@@ -46,11 +49,5 @@ public class QuickSort {
         int tmp = arr[i];
         arr[i] = arr[j];
         arr[j] = tmp;
-    }
-
-    public static void main(String[] args) {
-        int[] arr = {5, 2, 9, 1, 5, 6, 7, 3};
-        QuickSort.sort(arr);
-        System.out.println(Arrays.toString(arr));
     }
 }
